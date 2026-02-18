@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى زهورة حبيبتي</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #d63384;
+            --secondary-color: #f8bbd0;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff5f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: var(--primary-color);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            perspective: 1000px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #ff4d6d;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff758f;
+            transform-origin: top;
+            transition: 0.5s;
+            z-index: 2;
+        }
+
+        .container.open .envelope::before {
+            transform: rotateX(180deg);
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            width: 90%;
+            height: 85%;
+            background: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-sizing: border-box;
+            transition: 0.5s;
+            z-index: 1;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .container.open .letter {
+            transform: translateY(-120px);
+            z-index: 3;
+        }
+
+        h2 { color: #d63384; margin: 0 0 10px 0; font-size: 20px; line-height: 1.4; }
+        p { color: #444; font-size: 16px; line-height: 1.6; margin: 0; font-weight: 500;}
+
+        .instruction {
+            position: fixed;
+            bottom: 30px;
+            color: #ff4d6d;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="cardContainer" onclick="openCard()">
+        <div class="envelope">
+            <div class="letter">
+                <h2>كل سنة وزهورة حبيبتي معايا ❤️</h2>
+                <p>والسنة الجاية أكون بفطر من إيدك وفي بيتنا يا رب 🥺🥰</p>
+            </div>
+            <div style="color: white; z-index: 2; font-size: 50px;">💌</div>
+        </div>
+    </div>
+
+    <div class="instruction">اضغط على الرسالة يا زهورة ✨</div>
+
+    <script>
+        function openCard() {
+            const container = document.getElementById('cardContainer');
+            container.classList.toggle('open');
+            
+            if(container.classList.contains('open')) {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4d6d', '#ffb3c1', '#ffd700']
+                });
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = (Math.random() > 0.5) ? '❤️' : '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
